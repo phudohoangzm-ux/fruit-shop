@@ -1,0 +1,208 @@
+/* ================= ROOT COLOR ================= */
+:root {
+    --bs-primary: #4CAF50;        /* XANH LÁ TƯƠI */
+    --bs-secondary: #FF9800;      /* CAM HOA QUẢ */
+    --bs-primary-rgb: 76, 175, 80;
+    --bs-secondary-rgb: 255, 152, 0;
+    --bs-light: #f9fafb;
+    --bs-dark: #2e2e2e;
+}
+
+/* ================= BASE ================= */
+body {
+    background-color: #ffffff;
+    color: #333;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn.border-secondary {
+    border-color: var(--bs-primary) !important;
+    color: var(--bs-primary);
+}
+
+.btn.border-secondary:hover {
+    background: var(--bs-primary);
+    color: #fff !important;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid #eee;
+    height: 100px;
+}
+
+.navbar .nav-link {
+    color: #333 !important;
+    font-weight: 500;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--bs-primary) !important;
+}
+
+/* ================= HERO ================= */
+.hero-header {
+    background:
+        linear-gradient(
+            rgba(76, 175, 80, 0.25),
+            rgba(76, 175, 80, 0.25)
+        ),
+        url(../img/hero-img.jpg) center center / cover no-repeat;
+}
+
+
+/* ================= TAG / CATEGORY ================= */
+.product-tag {
+    cursor: pointer;
+    background: #e8f5e9 !important;
+    transition: all 0.3s ease;
+}
+
+.product-tag span {
+    color: #2e7d32 !important;
+    font-weight: 500;
+}
+
+.product-tag:hover,
+.product-tag.active {
+    background-color: var(--bs-primary) !important;
+}
+
+.product-tag:hover span,
+.product-tag.active span {
+    color: #fff !important;
+}
+
+/* ================= TAB ACTIVE ================= */
+.fruite .tab-class .nav-item a.active {
+    background: var(--bs-primary) !important;
+}
+
+.fruite .tab-class .nav-item a.active span {
+    color: #fff !important;
+}
+
+/* ================= CARD PRODUCT ================= */
+.fruite-item {
+    background: #ffffff;
+    border-radius: 16px;
+    height: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: .4s;
+}
+
+.fruite-item:hover {
+    transform: translateY(-6px);
+}
+
+/* IMAGE */
+.fruite-img {
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+}
+
+.fruite-img img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.fruite-img img:hover {
+    transform: scale(1.12);
+}
+
+/* CATEGORY BADGE */
+.fruite-item .bg-secondary {
+    background: var(--bs-secondary) !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+/* ================= TEXT ================= */
+.product-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2e2e2e;
+    margin-bottom: 6px;
+}
+
+.product-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* PRICE */
+.fruite-item .fs-5 {
+    font-size: 16px !important;
+    font-weight: 700;
+    color: var(--bs-primary) !important;
+}
+
+/* BUTTON IN CARD */
+.fruite-item .btn {
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border-color: var(--bs-primary);
+    color: var(--bs-primary);
+}
+
+.fruite-item .btn:hover {
+    background: var(--bs-primary);
+    color: #fff;
+}
+
+/* ================= SERVICE ================= */
+.service-item {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+
+/* ================= COUNTER ================= */
+.counter {
+    background: #ffffff;
+    color: #333;
+    box-shadow: 0 0 30px rgba(0,0,0,.05);
+}
+
+.counter h4 {
+    color: var(--bs-primary);
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background: #f5f7f6;
+}
+
+.footer p,
+.footer a {
+    color: #555;
+}
+
+.footer a:hover {
+    color: var(--bs-primary);
+}
+
+/* ================= BACK TO TOP ================= */
+.back-to-top {
+    background: var(--bs-primary);
+    color: #fff;
+    border-radius: 50%;
+}
+
