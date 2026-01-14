@@ -52,14 +52,21 @@ export default function FoodDetail({foods}) {
                                 </div>
                                 <div className="col-lg-6">
                                     <h4 className="fw-bold mb-3">{food.name}</h4>
-                                    <p className="mb-3">Category: Vegetables</p>
-                                    <h5 className="fw-bold mb-3">3,35 $</h5>
-                                    <div className="d-flex mb-4">
-                                        <i className="fa fa-star text-secondary"></i>
-                                        <i className="fa fa-star text-secondary"></i>
-                                        <i className="fa fa-star text-secondary"></i>
-                                        <i className="fa fa-star text-secondary"></i>
-                                        <i className="fa fa-star"></i>
+                                    <p className="mb-3">Category: {food.category}</p>
+                                    <h5 className="fw-bold mb-3">{food.price}$</h5>
+                                                    <div className="d-flex mb-4">
+                                                        {Array(5)
+                                                        .fill(0)
+                                                        .map((_, index) => (
+                                                            <i
+                                                                key={index}
+                                                                className={
+                                                                    index < food.rating
+                                                                    ? "fa fa-star text-secondary"
+                                                                    : "fa fa-star"
+                                                                }
+                                                            ></i>
+                                                        ))}
                                     </div>
                                     <p className="mb-4">The generated Lorem Ipsum is therefore always free from repetition injected humour, or non-characteristic words etc.</p>
                                     <p className="mb-4">Susp endisse ultricies nisi vel quam suscipit. Sabertooth peacock flounder; chain pickerel hatchetfish, pencilfish snailfish</p>
