@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 
-export default function FoodDetail({foods}) {
+export default function FoodDetail({ foods, addToCart }) {
     const [quantity, setQuantity] = useState(1);
     // Tăng số lượng
     const handleIncrease = () => {
@@ -54,44 +54,50 @@ export default function FoodDetail({foods}) {
                                     <h4 className="fw-bold mb-3">{food.name}</h4>
                                     <p className="mb-3">Category: {food.category}</p>
                                     <h5 className="fw-bold mb-3">{food.price}$</h5>
-                                                    <div className="d-flex mb-4">
-                                                        {Array(5)
-                                                        .fill(0)
-                                                        .map((_, index) => (
-                                                            <i
-                                                                key={index}
-                                                                className={
-                                                                    index < food.rating
-                                                                    ? "fa fa-star text-secondary"
-                                                                    : "fa fa-star"
-                                                                }
-                                                            ></i>
-                                                        ))}
+                                    <div className="d-flex mb-4">
+                                        {Array(5)
+                                            .fill(0)
+                                            .map((_, index) => (
+                                                <i
+                                                    key={index}
+                                                    className={
+                                                        index < food.rating
+                                                            ? "fa fa-star text-secondary"
+                                                            : "fa fa-star"
+                                                    }
+                                                ></i>
+                                            ))}
                                     </div>
                                     <p className="mb-4">The generated Lorem Ipsum is therefore always free from repetition injected humour, or non-characteristic words etc.</p>
                                     <p className="mb-4">Susp endisse ultricies nisi vel quam suscipit. Sabertooth peacock flounder; chain pickerel hatchetfish, pencilfish snailfish</p>
                                     <div className="input-group quantity mb-5" style={{ 'width': '100px' }}>
                                         <div className="input-group-btn">
-                                            <button className="btn btn-sm btn-minus rounded-circle bg-light border" 
-                                            onClick={handleDecrease}
+                                            <button className="btn btn-sm btn-minus rounded-circle bg-light border"
+                                                onClick={handleDecrease}
                                             >
                                                 <i className="fa fa-minus"></i>
                                             </button>
                                         </div>
                                         <input type="text"
                                             value={quantity}
-                                            className="form-control form-control-sm text-center border-0" 
+                                            className="form-control form-control-sm text-center border-0"
                                             onChange={handleChange}
                                         />
                                         <div className="input-group-btn">
-                                            <button className="btn btn-sm btn-plus rounded-circle bg-light border" 
-                                            onClick={handleIncrease}
+                                            <button className="btn btn-sm btn-plus rounded-circle bg-light border"
+                                                onClick={handleIncrease}
                                             >
                                                 <i className="fa fa-plus"></i>
                                             </button>
                                         </div>
                                     </div>
-                                    <a href="#" className="btn border border-secondary rounded-pill px-4 py-2 mb-4 text-primary"><i className="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
+                                    <a
+                                        className="btn border border-secondary rounded-pill px-4 py-2 mb-4 text-primary"
+                                        onClick={()=>addToCart(food, quantity)}
+                                        >
+                                        <i className="fa fa-shopping-bag me-2 text-primary"></i>
+                                        Add to cart
+                                    </a>
                                 </div>
                                 <div className="col-lg-12">
                                     <nav>
@@ -160,9 +166,9 @@ export default function FoodDetail({foods}) {
                                         <div className="tab-pane" id="nav-mission" role="tabpanel" aria-labelledby="nav-mission-tab">
                                             <div className="d-flex">
                                                 <img src="images/avatar.jpg"
-                                                className="img-fluid rounded-circle p-3"
-                                                style={{ 'width': '100px', 'height': '100px' }}
-                                                alt="" />
+                                                    className="img-fluid rounded-circle p-3"
+                                                    style={{ 'width': '100px', 'height': '100px' }}
+                                                    alt="" />
                                                 <div className="">
                                                     <p className="mb-2" style={{ 'fontSize': '14px' }}>April 12, 2024</p>
                                                     <div className="d-flex justify-content-between">
@@ -181,9 +187,9 @@ export default function FoodDetail({foods}) {
                                             </div>
                                             <div className="d-flex">
                                                 <img src="images/avatar.jpg"
-                                                className="img-fluid rounded-circle p-3"
-                                                style={{ 'width': '100px', 'height': '100px' }}
-                                                alt="" />
+                                                    className="img-fluid rounded-circle p-3"
+                                                    style={{ 'width': '100px', 'height': '100px' }}
+                                                    alt="" />
                                                 <div className="">
                                                     <p className="mb-2" style={{ 'fontSize': '14px' }}>April 12, 2024</p>
                                                     <div className="d-flex justify-content-between">
@@ -370,9 +376,9 @@ export default function FoodDetail({foods}) {
                                     <div className="d-flex align-items-center justify-content-start">
                                         <div className="rounded me-4" style={{ 'width': '100px', 'height': '100px' }}>
                                             <img
-                                            src="../images/vegetable-item-5.jpg"
-                                            className="img-fluid rounded"
-                                            alt="" />
+                                                src="../images/vegetable-item-5.jpg"
+                                                className="img-fluid rounded"
+                                                alt="" />
                                         </div>
                                         <div>
                                             <h6 className="mb-2">Big Banana</h6>
@@ -392,9 +398,9 @@ export default function FoodDetail({foods}) {
                                     <div className="d-flex align-items-center justify-content-start">
                                         <div className="rounded me-4" style={{ 'width': '100px', 'height': '100px' }}>
                                             <img
-                                            src="../images/vegetable-item-6.jpg"
-                                            className="img-fluid rounded"
-                                            alt="" />
+                                                src="../images/vegetable-item-6.jpg"
+                                                className="img-fluid rounded"
+                                                alt="" />
                                         </div>
                                         <div>
                                             <h6 className="mb-2">Big Banana</h6>
@@ -418,9 +424,9 @@ export default function FoodDetail({foods}) {
                                 <div className="col-lg-12">
                                     <div className="position-relative">
                                         <img
-                                        src="images/banner-fruits.jpg"
-                                        className="img-fluid w-100 rounded"
-                                        alt="" />
+                                            src="images/banner-fruits.jpg"
+                                            className="img-fluid w-100 rounded"
+                                            alt="" />
                                         <div className="position-absolute" style={{ 'top': '50%', 'right': '10px', 'transform': 'translateY(-50%)' }}>
                                             <h3 className="text-secondary fw-bold">Fresh <br /> Fruits <br /> Banner</h3>
                                         </div>
@@ -435,9 +441,9 @@ export default function FoodDetail({foods}) {
                             <div className="border border-primary rounded position-relative vesitable-item">
                                 <div className="vesitable-img">
                                     <img
-                                    src="images/vegetable-item-6.jpg"
-                                    className="img-fluid w-100 rounded-top"
-                                    alt="" />
+                                        src="images/vegetable-item-6.jpg"
+                                        className="img-fluid w-100 rounded-top"
+                                        alt="" />
                                 </div>
                                 <div className="text-white bg-primary px-3 py-1 rounded position-absolute" style={{ 'top': '10px', 'right': '10px' }}>Vegetable</div>
                                 <div className="p-4 pb-0 rounded-bottom">
@@ -452,9 +458,9 @@ export default function FoodDetail({foods}) {
                             <div className="border border-primary rounded position-relative vesitable-item">
                                 <div className="vesitable-img">
                                     <img
-                                    src="images/vegetable-item-1.jpg"
-                                    className="img-fluid w-100 rounded-top"
-                                    alt="" />
+                                        src="images/vegetable-item-1.jpg"
+                                        className="img-fluid w-100 rounded-top"
+                                        alt="" />
                                 </div>
                                 <div className="text-white bg-primary px-3 py-1 rounded position-absolute" style={{ 'top': '10px', 'right': '10px' }}>Vegetable</div>
                                 <div className="p-4 pb-0 rounded-bottom">
@@ -469,9 +475,9 @@ export default function FoodDetail({foods}) {
                             <div className="border border-primary rounded position-relative vesitable-item">
                                 <div className="vesitable-img">
                                     <img
-                                    src="images/vegetable-item-3.png"
-                                    className="img-fluid w-100 rounded-top bg-light"
-                                    alt="" />
+                                        src="images/vegetable-item-3.png"
+                                        className="img-fluid w-100 rounded-top bg-light"
+                                        alt="" />
                                 </div>
                                 <div className="text-white bg-primary px-3 py-1 rounded position-absolute" style={{ 'top': '10px', 'right': '10px' }}>Vegetable</div>
                                 <div className="p-4 pb-0 rounded-bottom">
@@ -486,9 +492,9 @@ export default function FoodDetail({foods}) {
                             <div className="border border-primary rounded position-relative vesitable-item">
                                 <div className="vesitable-img">
                                     <img
-                                    src="images/vegetable-item-4.jpg"
-                                    className="img-fluid w-100 rounded-top"
-                                    alt="" />
+                                        src="images/vegetable-item-4.jpg"
+                                        className="img-fluid w-100 rounded-top"
+                                        alt="" />
                                 </div>
                                 <div className="text-white bg-primary px-3 py-1 rounded position-absolute" style={{ 'top': '10px', 'right': '10px' }}>Vegetable</div>
                                 <div className="p-4 pb-0 rounded-bottom">
@@ -503,9 +509,9 @@ export default function FoodDetail({foods}) {
                             <div className="border border-primary rounded position-relative vesitable-item">
                                 <div className="vesitable-img">
                                     <img
-                                    src="images/vegetable-item-5.jpg"
-                                    className="img-fluid w-100 rounded-top"
-                                    alt="" />
+                                        src="images/vegetable-item-5.jpg"
+                                        className="img-fluid w-100 rounded-top"
+                                        alt="" />
                                 </div>
                                 <div className="text-white bg-primary px-3 py-1 rounded position-absolute" style={{ 'top': '10px', 'right': '10px' }}>Vegetable</div>
                                 <div className="p-4 pb-0 rounded-bottom">
@@ -520,9 +526,9 @@ export default function FoodDetail({foods}) {
                             <div className="border border-primary rounded position-relative vesitable-item">
                                 <div className="vesitable-img">
                                     <img
-                                    src="images/vegetable-item-6.jpg"
-                                    className="img-fluid w-100 rounded-top"
-                                    alt="" />
+                                        src="images/vegetable-item-6.jpg"
+                                        className="img-fluid w-100 rounded-top"
+                                        alt="" />
                                 </div>
                                 <div className="text-white bg-primary px-3 py-1 rounded position-absolute" style={{ 'top': '10px', 'right': '10px' }}>Vegetable</div>
                                 <div className="p-4 pb-0 rounded-bottom">
@@ -537,9 +543,9 @@ export default function FoodDetail({foods}) {
                             <div className="border border-primary rounded position-relative vesitable-item">
                                 <div className="vesitable-img">
                                     <img
-                                    src="images/vegetable-item-5.jpg"
-                                    className="img-fluid w-100 rounded-top"
-                                    alt="" />
+                                        src="images/vegetable-item-5.jpg"
+                                        className="img-fluid w-100 rounded-top"
+                                        alt="" />
                                 </div>
                                 <div className="text-white bg-primary px-3 py-1 rounded position-absolute" style={{ 'top': '10px', 'right': '10px' }}>Vegetable</div>
                                 <div className="p-4 pb-0 rounded-bottom">
@@ -554,9 +560,9 @@ export default function FoodDetail({foods}) {
                             <div className="border border-primary rounded position-relative vesitable-item">
                                 <div className="vesitable-img">
                                     <img
-                                    src="images/vegetable-item-6.jpg"
-                                    className="img-fluid w-100 rounded-top"
-                                    alt="" />
+                                        src="images/vegetable-item-6.jpg"
+                                        className="img-fluid w-100 rounded-top"
+                                        alt="" />
                                 </div>
                                 <div className="text-white bg-primary px-3 py-1 rounded position-absolute" style={{ 'top': '10px', 'right': '10px' }}>Vegetable</div>
                                 <div className="p-4 pb-0 rounded-bottom">
